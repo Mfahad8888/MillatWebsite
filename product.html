@@ -1,0 +1,2238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Millat Tractors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #e30613;
+            --secondary: #333;
+            --accent: #f8f030;
+            --light: #f5f5f5;
+            --dark: #222;
+            --text: #444;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #b9050f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        .nav-cta {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-cta .btn {
+            margin-left: 15px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1585016490847-3eacbeb54974?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin: 0 10px;
+        }
+        
+        .breadcrumb li a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .breadcrumb li:after {
+            content: '/';
+            margin-left: 10px;
+            color: #ccc;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: '';
+        }
+        
+        /* Product Filter */
+        .product-filter {
+            padding: 50px 0;
+            background: var(--light);
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .filter-search {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .search-box {
+            display: flex;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 15px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Products Grid */
+        .products {
+            padding: 80px 0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: #f0f0f0;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .product-specs {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+        
+        .spec {
+            text-align: center;
+        }
+        
+        .spec-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .spec-label {
+            font-size: 0.8rem;
+            color: var(--text);
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        /* Product Detail */
+        .product-detail {
+            padding: 80px 0;
+            background: var(--light);
+            display: none;
+        }
+        
+        .product-detail.active {
+            display: block;
+        }
+        
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .product-gallery {
+            position: relative;
+        }
+        
+        .gallery-main {
+            height: 400px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .thumb {
+            height: 80px;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            background-position: center;
+            background-size: cover;
+            transition: transform 0.3s;
+        }
+        
+        .thumb:hover {
+            transform: scale(1.05);
+        }
+        
+        .product-info h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .product-info .product-price {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .product-features {
+            margin: 20px 0;
+        }
+        
+        .product-features ul {
+            list-style: none;
+            columns: 2;
+        }
+        
+        .product-features li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .product-features li:before {
+            content: '✓';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .specs-table th, .specs-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .specs-table th {
+            background: var(--light);
+            font-weight: 600;
+        }
+        
+        /* Compare Section */
+        .compare {
+            padding: 80px 0;
+        }
+        
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .compare-table th, .compare-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+        
+        .compare-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .compare-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .compare-model {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        /* Product Selector */
+        .selector {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .selector-steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+        
+        .selector-steps:before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 600;
+        }
+        
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        .selector-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .option-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .option-card:hover, .option-card.selected {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary);
+        }
+        
+        .option-card.selected {
+            background: #fff5f5;
+        }
+        
+        .selector-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .selector-result {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .selector-result.active {
+            display: block;
+        }
+        
+        /* Accessories */
+        .accessories {
+            padding: 80px 0;
+        }
+        
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .accessory-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .accessory-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .accessory-img {
+            height: 180px;
+            background-color: #f0f0f0;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .accessory-content {
+            padding: 20px;
+        }
+        
+        .accessory-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .accessory-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #999;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-features ul {
+                columns: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .nav-cta {
+                margin-top: 20px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .selector-steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .selector-steps:before {
+                display: none;
+            }
+            
+            .step {
+                display: flex;
+                align-items: center;
+            }
+            
+            .step-number {
+                margin: 0 15px 0 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 60px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .product-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .compare-table {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">MILLAT TRACTORS</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="product.html" class="active">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="dealor.html">Dealer Network</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-cta">
+                <a href="contact.html" class="btn">Find a Dealer</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <ul class="breadcrumb">
+                <li><a href="Home.html">Home</a></li>
+                <li>Products</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Product Filter -->
+    <section class="product-filter">
+        <div class="container">
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">All Tractors</button>
+                <button class="filter-btn" data-filter="utility">Utility Tractors</button>
+                <button class="filter-btn" data-filter="compact">Compact Tractors</button>
+                <button class="filter-btn" data-filter="orchard">Orchard Tractors</button>
+                <button class="filter-btn" data-filter="new">New Models</button>
+            </div>
+            <div class="filter-search">
+                <div class="search-box">
+                    <input type="text" placeholder="Search for tractor models...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Tractor Models</h2>
+            <div class="products-grid">
+                <div class="product-card" data-category="utility new">
+                    <div class="product-badge">New</div>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1585016490847-3eacbeb54974?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-240</h3>
+                        <p>The most popular model, known for its reliability and versatility in various farming operations.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">50HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,850,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf240">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="utility">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1632877943287-64636ca57b7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=686&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-260</h3>
+                        <p>Enhanced power and performance for medium to large farms with increased workload capacity.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">60HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD/4WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">8+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 2,150,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf260">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="utility new">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1613017019694-27cbbf4c32f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-385</h3>
+                        <p>Heavy-duty performance for large-scale farming operations with advanced features and comfort.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">75HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">4WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">12+12</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 2,750,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf385">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+                 <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div> <div class="product-card" data-category="compact">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-435</h3>
+                        <p>Compact design perfect for small to medium farms with excellent maneuverability in tight spaces.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">35HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">6+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 1,450,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf435">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="orchard">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1571942382977-9c76e9dfd378?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-350 Orchard</h3>
+                        <p>Specialty tractor designed for orchard operations with low profile and enhanced maneuverability.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">55HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">2WD/4WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">8+2</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 2,050,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf350">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="utility new">
+                    <div class="product-badge">New</div>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1624032520085-4b6ce6ce3e71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');"></div>
+                    <div class="product-content">
+                        <h3>MF-550</h3>
+                        <p>Premium model with advanced features, superior comfort, and maximum power for demanding tasks.</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <div class="spec-value">85HP</div>
+                                <div class="spec-label">Power</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">4WD</div>
+                                <div class="spec-label">Drive</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-value">16+16</div>
+                                <div class="spec-label">Gears</div>
+                            </div>
+                        </div>
+                        <div class="product-price">PKR 3,250,000</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-outline view-details" data-product="mf550">View Details</a>
+                            <a href="contact.html" class="btn">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail -->
+    <section class="product-detail" id="productDetail">
+        <div class="container">
+            <button class="btn btn-outline" id="backToProducts">← Back to Products</button>
+            <div class="detail-container">
+                <div class="product-gallery">
+                    <div class="gallery-main" id="mainImage"></div>
+                    <div class="gallery-thumbs">
+                        <div class="thumb" style="background-image: url('https://images.unsplash.com/photo-1585016490847-3eacbeb54974?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                        <div class="thumb" style="background-image: url('https://images.unsplash.com/photo-1624032520085-4b6ce6ce3e71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');"></div>
+                        <div class="thumb" style="background-image: url('https://images.unsplash.com/photo-1571942382977-9c76e9dfd378?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                        <div class="thumb" style="background-image: url('https://images.unsplash.com/photo-1626680311655-cdf9bbf77ef1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h2 id="detailTitle">MF-240</h2>
+                    <div class="product-price" id="detailPrice">PKR 1,850,000</div>
+                    <p id="detailDescription">The most popular model, known for its reliability and versatility in various farming operations.</p>
+                    
+                    <div class="product-features">
+                        <h3>Key Features</h3>
+                        <ul id="featureList">
+                            <li>50HP powerful engine</li>
+                            <li>2WD drive system</li>
+                            <li>6+2 gear transmission</li>
+                            <li>Power steering</li>
+                            <li>Comfortable operator station</li>
+                            <li>Durable construction</li>
+                            <li>Easy maintenance</li>
+                            <li>Fuel efficient</li>
+                        </ul>
+                    </div>
+                    
+                    <table class="specs-table">
+                        <tr>
+                            <th>Specification</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>Engine Power</td>
+                            <td>50 HP</td>
+                        </tr>
+                        <tr>
+                            <td>Drive Type</td>
+                            <td>2WD</td>
+                        </tr>
+                        <tr>
+                            <td>Transmission</td>
+                            <td>6 Forward + 2 Reverse</td>
+                        </tr>
+                        <tr>
+                            <td>Fuel Tank Capacity</td>
+                            <td>60 Liters</td>
+                        </tr>
+                        <tr>
+                            <td>Hydraulic System</td>
+                            <td>Category I</td>
+                        </tr>
+                        <tr>
+                            <td>Weight</td>
+                            <td>1,850 kg</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="product-actions">
+                        <a href="contact.html" class="btn">Request a Demo</a>
+                        <a href="contact.html"

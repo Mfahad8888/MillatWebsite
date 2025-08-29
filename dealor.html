@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dealer Network - Millat Tractors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #e30613;
+            --secondary: #333;
+            --accent: #f8f030;
+            --light: #f5f5f5;
+            --dark: #222;
+            --text: #444;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #b9050f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        .nav-cta {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-cta .btn {
+            margin-left: 15px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1572021335461-84a2d42a439a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin: 0 10px;
+        }
+        
+        .breadcrumb li a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .breadcrumb li:after {
+            content: '/';
+            margin-left: 10px;
+            color: #ccc;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: '';
+        }
+        
+        /* Dealer Search */
+        .dealer-search {
+            padding: 50px 0;
+            background: var(--light);
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .search-box {
+            display: flex;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 15px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 80px 0;
+        }
+        
+        .map-container {
+            height: 500px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 300px;
+        }
+        
+        .map-overlay h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .map-region {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .map-region:hover {
+            color: var(--primary);
+        }
+        
+        .region-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .map-content {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1589492477827-5c3c5a60eac9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');
+            background-size: cover;
+            color: var(--text);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .map-content i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* Regions Section */
+        .regions {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .region-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .region-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .region-header {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .region-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+        
+        .region-header h3 {
+            font-size: 1.5rem;
+        }
+        
+        .dealers-list {
+            padding: 20px;
+        }
+        
+        .dealer-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dealer-item:last-child {
+            border-bottom: none;
+        }
+        
+        .dealer-item h4 {
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+        
+        .dealer-info {
+            margin-bottom: 10px;
+        }
+        
+        .dealer-info div {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dealer-info i {
+            color: var(--primary);
+            margin-right: 10px;
+            width: 16px;
+        }
+        
+        /* Become a Dealer */
+        .become-dealer {
+            padding: 80px 0;
+        }
+        
+        .dealer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .dealer-text h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .benefits-list {
+            margin: 20px 0;
+        }
+        
+        .benefits-list ul {
+            list-style: none;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .benefits-list li:before {
+            content: '✓';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .dealer-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Support Section */
+        .dealer-support {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .support-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .support-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .support-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1572021335461-84a2d42a439a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #999;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .dealer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-overlay {
+                position: relative;
+                top: 0;
+                left: 0;
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .nav-cta {
+                margin-top: 20px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 60px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 8px;
+            }
+            
+            .search-box input {
+                border-radius: 8px 8px 0 0;
+            }
+            
+            .search-box button {
+                border-radius: 0 0 8px 8px;
+            }
+            
+            .region-card, .support-card, .dealer-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">MILLAT TRACTORS</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="dealor.html" class="active">Dealer Network</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-cta">
+                <a href="contact.html" class="btn">Find a Dealer</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Dealer Network</h1>
+            <ul class="breadcrumb">
+                <li><a href="Home.html">Home</a></li>
+                <li>Dealer Network</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Dealer Search -->
+    <section class="dealer-search">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Enter your city or location...">
+                    <button><i class="fas fa-search"></i> Find Dealers</button>
+                </div>
+                <div class="filter-options">
+                    <button class="filter-btn active">All Dealers</button>
+                    <button class="filter-btn">Sales</button>
+                    <button class="filter-btn">Service</button>
+                    <button class="filter-btn">Parts</button>
+                    <button class="filter-btn">Certified</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Find a Dealer Near You</h2>
+            <div class="map-container">
+                <div class="map-overlay">
+                    <h3>Regions of Pakistan</h3>
+                    <div class="map-region">
+                        <div class="region-color" style="background: #e30613;"></div>
+                        <span>Punjab</span>
+                    </div>
+                    <div class="map-region">
+                        <div class="region-color" style="background: #3498db;"></div>
+                        <span>Sindh</span>
+                    </div>
+                    <div class="map-region">
+                        <div class="region-color" style="background: #2ecc71;"></div>
+                        <span>Khyber Pakhtunkhwa</span>
+                    </div>
+                    <div class="map-region">
+                        <div class="region-color" style="background: #f39c12;"></div>
+                        <span>Balochistan</span>
+                    </div>
+                </div>
+                <div class="map-content">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Interactive Dealer Map</h3>
+                    <p>Explore our nationwide network of authorized Millat Tractor dealers</p>
+                    <p>Zoom in to see dealers in your area</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regions Section -->
+    <section class="regions">
+        <div class="container">
+            <h2 class="section-title">Dealers by Region</h2>
+            <div class="regions-grid">
+                <div class="region-card">
+                    <div class="region-header">
+                        <div class="region-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Punjab</h3>
+                    </div>
+                    <div class="dealers-list">
+                        <div class="dealer-item">
+                            <h4>Lahore Tractors</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 42 378 4567</div>
+                                <div><i class="fas fa-map-marker-alt"></i> 12-Km, Ferozepur Road, Lahore</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                        <div class="dealer-item">
+                            <h4>Faisalabad Agri Solutions</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 41 265 4321</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Jaranwala Road, Faisalabad</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                        <div class="dealer-item">
+                            <h4>Multan Farm Machinery</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 61 454 7890</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Bosan Road, Multan</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <div class="region-header">
+                        <div class="region-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Sindh</h3>
+                    </div>
+                    <div class="dealers-list">
+                        <div class="dealer-item">
+                            <h4>Karachi Agri Center</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 21 345 6789</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Super Highway, Karachi</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                        <div class="dealer-item">
+                            <h4>Hyderabad Tractors</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 22 567 8901</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Hyderabad Bypass, Hyderabad</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                        <div class="dealer-item">
+                            <h4>Sukkur Farm Equipment</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 71 234 5678</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Industrial Area, Sukkur</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="region-card">
+                    <div class="region-header">
+                        <div class="region-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Khyber Pakhtunkhwa</h3>
+                    </div>
+                    <div class="dealers-list">
+                        <div class="dealer-item">
+                            <h4>Peshawar Agri Machinery</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 91 234 5678</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Ring Road, Peshawar</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                        <div class="dealer-item">
+                            <h4>Mardan Tractors</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 93 456 7890</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Nowshera Road, Mardan</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                        <div class="dealer-item">
+                            <h4>Abbottabad Farm Solutions</h4>
+                            <div class="dealer-info">
+                                <div><i class="fas fa-phone"></i> +92 99 234 5678</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Mansehra Road, Abbottabad</div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Dealer -->
+    <section class="become-dealer">
+        <div class="container">
+            <h2 class="section-title">Become a Millat Dealer</h2>
+            <div class="dealer-content">
+                <div class="dealer-text">
+                    <h2>Join Pakistan's Leading Tractor Network</h2>
+                    <p>Become part of Millat Tractors' extensive dealer network and bring world-class agricultural solutions to farmers in your region.</p>
+                    
+                    <div class="benefits-list">
+                        <h3>Dealer Benefits:</h3>
+                        <ul>
+                            <li>Exclusive territory rights</li>
+                            <li>Comprehensive training programs</li>
+                            <li>Marketing and advertising support</li>
+                            <li>Technical and service training</li>
+                            <li>Competitive pricing and financing options</li>
+                            <li>Access to genuine Millat parts</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="contact.html" class="btn">Request Information</a>
+                </div>
+                
+                <div class="dealer-form">
+                    <h3>Apply to Become a Dealer</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" placeholder="Your Company">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="City/Region">
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Years in Business</label>
+                            <select id="experience">
+                                <option value="">Select</option>
+                                <option value="1-3">1-3 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="5-10">5-10 years</option>
+                                <option value="10+">10+ years</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Why you want to become a dealer</label>
+                            <textarea id="message" placeholder="Tell us about your business"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dealer Support -->
+    <section class="dealer-support">
+        <div class="container">
+            <h2 class="section-title">Dealer Support Services</h2>
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Training Programs</h3>
+                    <p>Comprehensive training for sales and service teams on products and techniques.</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Technical Support</h3>
+                    <p>24/7 technical assistance for complex repairs and maintenance issues.</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Marketing Resources</h3>
+                    <p>Access to marketing materials, advertising support, and promotional campaigns.</p>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Parts Supply</h3>
+                    <p>Efficient supply chain for genuine Millat parts and accessories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Find Your Nearest Millat Dealer</h2>
+            <p>With over 200 dealers across Pakistan, there's always a Millat expert near you ready to assist with sales, service, and parts.</p>
+            <div class="hero-buttons">
+                <a href="tel:+9242111000100" class="btn">Call Dealer Hotline</a>
+                <a href="contact.html" class="btn btn-outline">Request Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Millat Tractors</h3>
+                    <p>Pakistan's leading manufacturer of agricultural tractors and machinery since 1964.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="Home.html">Home</a></li>
+                        <li><a href="product.html">Products</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="dealor.html">Dealer Network</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Manual Downloads</a></li>
+                        <li><a href="#">Warranty Information</a></li>
+                        <li><a href="services.html">Service Centers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 12-Km, Ferozepur Road, Lahore</li>
+                        <li><i class="fas fa-phone"></i> +92 42 111 000 100</li>
+                        <li><i class="fas fa-envelope"></i> info@millat.com.pk</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Millat Tractors Limited. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive map region selection
+        document.addEventListener('DOMContentLoaded', function() {
+            const regions = document.querySelectorAll('.map-region');
+            
+            regions.forEach(region => {
+                region.addEventListener('click', function() {
+                    const regionName = this.querySelector('span').textContent;
+                    alert(`Showing dealers in ${regionName}`);
+                    // In a real implementation, this would filter dealers by region
+                });
+            });
+            
+            // Filter buttons functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.textContent;
+                    alert(`Filtering by: ${filter}`);
+                    // In a real implementation, this would filter dealers by type
+                });
+            });
+            
+            // Animation for elements when they come into view
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.region-card, .support-card');
+                
+                elements.forEach(element => {
+                    const position = element.getBoundingClientRect();
+                    
+                    // If element is in viewport
+                    if(position.top < window.innerHeight - 100) {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Set initial state for animation
+            const animatedElements = document.querySelectorAll('.region-card, .support-card');
+            animatedElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Run on load and scroll
+            window.addEventListener('load', animateOnScroll);
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+</body>
+</html>
